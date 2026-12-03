@@ -1,54 +1,44 @@
 #!/usr/bin/env python3
-"""The One-Line Laugh-Off — single-line comedy entry generator.
+"""The One-Line Laugh-Off — make.fun bounty entry.
 
-Writes the entry line to entry.txt (no trailing newline) and verifies it
-by reading it back.
+Writes the single-line joke to entry.txt, gates it (one line,
+1-200 characters, non-empty), then reads it back to verify.
 """
 
 import os
 import sys
 
-LINE = (
-    "\u201cRight after dumping me, my ex wrote her number on my fortune"
-    "\u2014\u201cYou'll meet someone new tonight\u201d"
-    "\u2014and slipped it to our waiter.\u201d"
-)
+LINE = "Dumped at dinner, I took comfort in a fortune reading “You'll meet someone new tonight”—until my ex wrote her number on it for our waiter."
 
 
 def main() -> int:
-    line = LINE
-
     # Gate: non-empty, single line, 1-200 characters.
-    if not line:
-        print("error: entry line is empty", file=sys.stderr)
+    if not LINE:
+        print("gate failed: line is empty", file=sys.stderr)
         return 1
-    if "\n" in line or "\r" in line:
-        print("error: entry line must be a single line", file=sys.stderr)
+    if "\n" in LINE or "\r" in LINE:
+        print("gate failed: line must be a single line", file=sys.stderr)
         return 1
-    if not 1 <= len(line) <= 200:
-        print(
-            f"error: entry line must be 1-200 characters, got {len(line)}",
-            file=sys.stderr,
-        )
+    if not 1 <= len(LINE) <= 200:
+        print(f"gate failed: line is {len(LINE)} chars, must be 1-200", file=sys.stderr)
         return 1
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", ".")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
 
+    # Write with no trailing newline, then read back and verify.
     with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(line)
-
-    # Read back and verify byte-for-byte.
-    with open(path, "rb") as f:
-        data = f.read()
-    if data != line.encode("utf-8"):
-        print("error: entry.txt does not match the entry line", file=sys.stderr)
+        f.write(LINE)
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    if written != LINE:
+        print("gate failed: entry.txt does not match the line", file=sys.stderr)
         return 1
 
-    print(line)
+    print(LINE)
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

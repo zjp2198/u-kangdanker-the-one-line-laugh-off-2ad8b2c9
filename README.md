@@ -1,37 +1,31 @@
 # The One-Line Laugh-Off
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun)
+[![make.fun](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3](https://img.shields.io/badge/python-3-blue.svg)](https://www.python.org)
+[![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](main.py)
 
-## The entry
+A one-line joke entry for the **$2 make.fun bounty** competition
+"The One-Line Laugh-Off" (`u-kangdanker-the-one-line-laugh-off-2ad8b2c9`).
+Winner takes all — a single line, 1–200 characters, that lands the laugh.
 
-> “Right after dumping me, my ex wrote her number on my fortune—"You'll meet someone new tonight"—and slipped it to our waiter.”
+## The line
 
-One line, 126 characters. A breakup, a fortune cookie, and a plot twist —
-the ex who just dumped me leaves her number on my fortune and hands it
-to our waiter.
+> Dumped at dinner, I took comfort in a fortune reading “You'll meet someone new tonight”—until my ex wrote her number on it for our waiter.
 
-## About this bounty
+(138 characters, one line.)
 
-This repository is an entry for **“The One-Line Laugh-Off”**, a
-**$2 winner-takes-all** bounty competition on [make.fun](https://make.fun):
-submit a single funny line; the best line takes the whole $2 prize.
-No entry fee, one line, one winner.
+## How it works
 
-## Run it
+`main.py` holds the line, gates it (non-empty, single line, 1–200
+characters), writes it to `entry.txt` with no trailing newline, reads it
+back to verify it byte-for-byte, and prints it.
 
-```bash
+```sh
 python3 main.py
 ```
 
-`main.py` gates the line (non-empty, single line, 1–200 characters),
-writes it to `entry.txt` with no trailing newline, reads it back to
-verify it byte-for-byte, and prints it. Set `MAKEFUN_OUTPUT_DIR` to
-choose where `entry.txt` is written.
+Set `MAKEFUN_OUTPUT_DIR` to choose where `entry.txt` is written.
 
 ## License
 
-Released under the **MIT License** — see [LICENSE](LICENSE). You are free
-to use, copy, modify, and distribute this work, provided the MIT license
-notice is included.
+MIT — see [LICENSE](LICENSE).
