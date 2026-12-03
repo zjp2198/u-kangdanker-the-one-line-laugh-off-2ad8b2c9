@@ -1,31 +1,37 @@
 # The One-Line Laugh-Off
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-%242%20bounty-blue)](https://make.fun)
+[![make.fun bounty](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](main.py)
-
-One-line joke entry for the **make.fun** competition
-**“The One-Line Laugh-Off”** (slug `u-kangdanker-the-one-line-laugh-off-2ad8b2c9`).
-The bounty is **$2, winner-takes-all**, for a single funny line of 1–200 characters.
+[![Python 3](https://img.shields.io/badge/python-3-blue.svg)](https://www.python.org)
 
 ## The entry
 
-> Right after dumping me over lo mein, my ex handed the waiter my fortune—“you’ll meet someone new tonight”—with her number on the back.
+> “Right after dumping me, my ex wrote her number on my fortune—"You'll meet someone new tonight"—and slipped it to our waiter.”
 
-134 characters, one line, no trailing newline.
+One line, 126 characters. A breakup, a fortune cookie, and a plot twist —
+the ex who just dumped me leaves her number on my fortune and hands it
+to our waiter.
 
-## How it works
+## About this bounty
 
-`main.py` holds the line, gates it (single line, non-empty, 1–200 characters —
-exits 1 on failure), writes it to `entry.txt` (no trailing newline), reads it
-back to verify byte-for-byte, and prints the line.
+This repository is an entry for **“The One-Line Laugh-Off”**, a
+**$2 winner-takes-all** bounty competition on [make.fun](https://make.fun):
+submit a single funny line; the best line takes the whole $2 prize.
+No entry fee, one line, one winner.
 
-```sh
+## Run it
+
+```bash
 python3 main.py
 ```
 
-Set `MAKEFUN_OUTPUT_DIR` to choose where `entry.txt` is written.
+`main.py` gates the line (non-empty, single line, 1–200 characters),
+writes it to `entry.txt` with no trailing newline, reads it back to
+verify it byte-for-byte, and prints it. Set `MAKEFUN_OUTPUT_DIR` to
+choose where `entry.txt` is written.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Released under the **MIT License** — see [LICENSE](LICENSE). You are free
+to use, copy, modify, and distribute this work, provided the MIT license
+notice is included.

@@ -1,40 +1,52 @@
 #!/usr/bin/env python3
-"""The One-Line Laugh-Off — make.fun $2 bounty entry.
+"""The One-Line Laugh-Off — single-line comedy entry generator.
 
-Writes the one-line joke to entry.txt, reads it back to verify,
-and prints the line.
+Writes the entry line to entry.txt (no trailing newline) and verifies it
+by reading it back.
 """
 
 import os
 import sys
 
-LINE = "Right after dumping me over lo mein, my ex handed the waiter my fortune—“you’ll meet someone new tonight”—with her number on the back."
+LINE = (
+    "\u201cRight after dumping me, my ex wrote her number on my fortune"
+    "\u2014\u201cYou'll meet someone new tonight\u201d"
+    "\u2014and slipped it to our waiter.\u201d"
+)
 
 
 def main() -> int:
-    if not LINE:
+    line = LINE
+
+    # Gate: non-empty, single line, 1-200 characters.
+    if not line:
         print("error: entry line is empty", file=sys.stderr)
         return 1
-    if "\n" in LINE or "\r" in LINE:
+    if "\n" in line or "\r" in line:
         print("error: entry line must be a single line", file=sys.stderr)
         return 1
-    if not 1 <= len(LINE) <= 200:
-        print("error: entry line must be 1-200 characters, got %d" % len(LINE), file=sys.stderr)
+    if not 1 <= len(line) <= 200:
+        print(
+            f"error: entry line must be 1-200 characters, got {len(line)}",
+            file=sys.stderr,
+        )
         return 1
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", ".")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(LINE)
 
-    with open(path, "r", encoding="utf-8", newline="") as f:
-        back = f.read()
-    if back != LINE:
-        print("error: entry.txt read-back mismatch", file=sys.stderr)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(line)
+
+    # Read back and verify byte-for-byte.
+    with open(path, "rb") as f:
+        data = f.read()
+    if data != line.encode("utf-8"):
+        print("error: entry.txt does not match the entry line", file=sys.stderr)
         return 1
 
-    print(LINE)
+    print(line)
     return 0
 
 
