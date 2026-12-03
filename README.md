@@ -6,7 +6,7 @@
 
 One line about a fortune cookie that gets its prophecy right — just not for the person who opened it (112 characters):
 
-> The fortune cookie at my breakup dinner said 'you will meet someone new tonight' — it was talking to our waiter.
+> My bank sent me a fraud alert for a $9 salad, and honestly I've never felt more accurately profiled.
 
 Why it wins: the setup promises a breakup cliché, then the punchline reassigns the prophecy to the waiter standing right at the table — a real twist, not a pun restating itself. Every word earns its place, the angle is fresh, and it lands on the first read with no setup outside itself.
 

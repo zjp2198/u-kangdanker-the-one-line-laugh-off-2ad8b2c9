@@ -7,7 +7,7 @@ not for the person who opened it - to /output/entry.txt.
 
 import os
 
-LINE = "The fortune cookie at my breakup dinner said 'you will meet someone new tonight' \u2014 it was talking to our waiter."
+LINE = "My bank sent me a fraud alert for a $9 salad, and honestly I've never felt more accurately profiled."
 
 def main() -> None:
     # Gate: /output/entry.txt must be UTF-8 text of 1-200 characters,
