@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """The One-Line Laugh-Off.
 
-Writes one line - a fortune cookie that gets its prophecy right, just
-not for the person who opened it - to /output/entry.txt.
+Writes one line - a bank fraud alert for a $9 salad that lands
+because it profiles the holder perfectly - to /output/entry.txt.
 """
 
 import os
@@ -13,6 +13,8 @@ def main() -> None:
     # Gate: /output/entry.txt must be UTF-8 text of 1-200 characters,
     # not only white space. Fail loudly instead of shipping a bad entry.
     text = LINE.strip()
+    if LINE != LINE.strip():
+        raise SystemExit("entry line has surrounding whitespace")
     if not 1 <= len(text) <= 200 or not text.strip():
         raise SystemExit(f"entry line fails the gate: {len(text)} chars")
     if "\n" in text or "\r" in text:
