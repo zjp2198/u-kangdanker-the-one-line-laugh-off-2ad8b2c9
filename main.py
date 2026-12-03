@@ -1,48 +1,47 @@
 #!/usr/bin/env python3
-"""The One-Line Laugh-Off -- one-line joke entry generator.
+"""The One-Line Laugh-Off — $2 make.fun bounty entry.
 
-Writes the entry line to ``entry.txt``, checks it against the
-competition gate (a single line, 1-200 characters, non-empty),
-reads the file back to verify it byte-for-byte, and prints the line.
+Writes a single one-line joke to entry.txt and verifies it.
 """
 
 import os
 import sys
 
-ENTRY = "The fortune cookie at my breakup dinner said 'you will meet someone new tonight' — it was talking to our waiter."
-
-OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", ".")
-OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
+LINE = "“The fortune cookie at my breakup dinner said \"you'll meet someone new tonight\"—then my ex wrote her number on the back for our waiter.”"
 
 
-def fail(message):
-    print(f"error: {message}", file=sys.stderr)
-    sys.exit(1)
+def main() -> int:
+    line = LINE
 
-
-def main():
-    line = ENTRY
-
-    # Gate: the entry must be a single non-empty line of 1-200 characters.
+    # Gate: non-empty, a single line, 1-200 characters.
     if not line:
-        fail("entry is empty")
+        print("gate failed: line is empty", file=sys.stderr)
+        return 1
     if "\n" in line or "\r" in line:
-        fail("entry must be a single line")
+        print("gate failed: line must be a single line", file=sys.stderr)
+        return 1
     if not 1 <= len(line) <= 200:
-        fail(f"entry must be 1-200 characters, got {len(line)}")
+        print(f"gate failed: line length {len(line)} not in 1-200", file=sys.stderr)
+        return 1
 
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", ".")
+    os.makedirs(out_dir, exist_ok=True)
+    entry_path = os.path.join(out_dir, "entry.txt")
+
+    # Write with no trailing newline.
+    with open(entry_path, "w", encoding="utf-8", newline="") as f:
         f.write(line)
 
-    # Read back and verify: what is on disk must be exactly the line.
-    with open(OUTPUT_PATH, "r", encoding="utf-8", newline="") as f:
-        written = f.read()
-    if written != line:
-        fail("read-back verification failed: entry.txt does not match the entry")
+    # Read back and verify byte-for-byte.
+    with open(entry_path, "r", encoding="utf-8", newline="") as f:
+        back = f.read()
+    if back != line:
+        print("verification failed: entry.txt does not match the line", file=sys.stderr)
+        return 1
 
     print(line)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
