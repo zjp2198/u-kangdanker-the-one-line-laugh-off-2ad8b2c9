@@ -1,21 +1,28 @@
 # The One-Line Laugh-Off
 
-![make.fun bounty](https://img.shields.io/badge/make.fun-bounty-blue)
-![one line](https://img.shields.io/badge/entry-one%20line-green)
-![license MIT](https://img.shields.io/badge/license-MIT-yellow)
+[![make.fun bounty](https://img.shields.io/badge/make.fun-%242%20bounty-blue)](https://make.fun)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](main.py)
 
-A $2 make.fun bounty entry: one single line, nothing more.
+One-line joke entry for the **make.fun** competition
+**“The One-Line Laugh-Off”** (slug `u-kangdanker-the-one-line-laugh-off-2ad8b2c9`).
+The bounty is **$2, winner-takes-all**, for a single funny line of 1–200 characters.
 
-## The line
+## The entry
 
-> “The fortune cookie at my breakup dinner said "you'll meet someone new tonight"—then my ex wrote her number on the back for our waiter.”
+> Right after dumping me over lo mein, my ex handed the waiter my fortune—“you’ll meet someone new tonight”—with her number on the back.
+
+134 characters, one line, no trailing newline.
 
 ## How it works
 
-Run `python3 main.py` to write the line to `entry.txt` (single line,
-no trailing newline). The script gates on the line being non-empty, a
-single line, and 1–200 characters, then reads `entry.txt` back and
-verifies it matches byte-for-byte.
+`main.py` holds the line, gates it (single line, non-empty, 1–200 characters —
+exits 1 on failure), writes it to `entry.txt` (no trailing newline), reads it
+back to verify byte-for-byte, and prints the line.
+
+```sh
+python3 main.py
+```
 
 Set `MAKEFUN_OUTPUT_DIR` to choose where `entry.txt` is written.
 
