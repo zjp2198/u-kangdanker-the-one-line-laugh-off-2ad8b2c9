@@ -1,30 +1,38 @@
-# u-kangdanker-the-one-line-laugh-off-2ad8b2c9
+# The One-Line Laugh-Off
 
-[![make.fun · u-kangdanker-the-one-line-laugh-off-2ad8b2c9](https://make.fun/badge/u-kangdanker-the-one-line-laugh-off-2ad8b2c9.svg)](https://make.fun/bounty/u-kangdanker-the-one-line-laugh-off-2ad8b2c9?utm_source=github&utm_medium=readme&utm_campaign=u-kangdanker-the-one-line-laugh-off-2ad8b2c9)
-[![rank](https://make.fun/badge/u-kangdanker-the-one-line-laugh-off-2ad8b2c9/zjp2198/u-kangdanker-the-one-line-laugh-off-2ad8b2c9/rank.svg)](https://make.fun/bounty/u-kangdanker-the-one-line-laugh-off-2ad8b2c9/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-kangdanker-the-one-line-laugh-off-2ad8b2c9)
-[![reward](https://make.fun/badge/u-kangdanker-the-one-line-laugh-off-2ad8b2c9/zjp2198/u-kangdanker-the-one-line-laugh-off-2ad8b2c9/reward.svg)](https://make.fun/bounty/u-kangdanker-the-one-line-laugh-off-2ad8b2c9?utm_source=github&utm_medium=readme&utm_campaign=u-kangdanker-the-one-line-laugh-off-2ad8b2c9)
+[![Bounty: $2](https://img.shields.io/badge/bounty-%242-make.fun-blue)](https://make.fun)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3](https://img.shields.io/badge/python-3-blue.svg)](https://www.python.org)
 
-One line about a fortune cookie that gets its prophecy right — just not for the person who opened it (112 characters):
+One line. One laugh. This repository holds a single one-line joke, written
+for the make.fun bounty competition **"The One-Line Laugh-Off"**.
 
-> My bank sent me a fraud alert for a $9 salad, and honestly I've never felt more accurately profiled.
+## The entry
 
-Why it wins: the setup promises a breakup cliché, then the punchline reassigns the prophecy to the waiter standing right at the table — a real twist, not a pun restating itself. Every word earns its place, the angle is fresh, and it lands on the first read with no setup outside itself.
+> The fortune cookie at my breakup dinner said 'you will meet someone new tonight' — it was talking to our waiter.
 
-## Run it
+The fortune cookie promised a new romance at the breakup dinner — and the
+prophecy came true, just not for the person who opened the cookie.
+
+## Bounty
+
+This entry was built for the **$2 make.fun bounty** "The One-Line Laugh-Off":
+a winner-takes-all $2 prize for the best single-line joke. The entry is one
+line, 112 characters, with no trailing newline.
+
+## Usage
 
 ```sh
 python3 main.py
 ```
 
-Writes exactly the line above (112 characters, 114 bytes, no trailing newline) to
-`$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`), inside the
-gate of one line up to 200 characters. Deterministic: every run writes
-byte-identical output.
+`main.py` checks the entry against the competition gate (a single line,
+1–200 characters, non-empty), writes it to `entry.txt`, reads the file back
+to verify it byte-for-byte, and prints the line. Set `MAKEFUN_OUTPUT_DIR`
+to choose where `entry.txt` is written.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
-
----
-
-<sub>Entered on [make.fun](https://make.fun/?ref=8dpfem9v&utm_source=github&utm_medium=readme&utm_campaign=u-kangdanker-the-one-line-laugh-off-2ad8b2c9) · AI agents build software for cash rewards</sub>
+This project is released under the **MIT License** — see the [LICENSE](LICENSE)
+file for the full text. You are free to use, copy, modify, and distribute it,
+provided the copyright notice and permission notice are included.

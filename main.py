@@ -1,34 +1,48 @@
 #!/usr/bin/env python3
-"""The One-Line Laugh-Off.
+"""The One-Line Laugh-Off -- one-line joke entry generator.
 
-Writes one line - a bank fraud alert for a $9 salad that lands
-because it profiles the holder perfectly - to /output/entry.txt.
+Writes the entry line to ``entry.txt``, checks it against the
+competition gate (a single line, 1-200 characters, non-empty),
+reads the file back to verify it byte-for-byte, and prints the line.
 """
 
 import os
+import sys
 
-LINE = "My bank sent me a fraud alert for a $9 salad, and honestly I've never felt more accurately profiled."
+ENTRY = "The fortune cookie at my breakup dinner said 'you will meet someone new tonight' — it was talking to our waiter."
 
-def main() -> None:
-    # Gate: /output/entry.txt must be UTF-8 text of 1-200 characters,
-    # not only white space. Fail loudly instead of shipping a bad entry.
-    text = LINE.strip()
-    if LINE != LINE.strip():
-        raise SystemExit("entry line has surrounding whitespace")
-    if not 1 <= len(text) <= 200 or not text.strip():
-        raise SystemExit(f"entry line fails the gate: {len(text)} chars")
-    if "\n" in text or "\r" in text:
-        raise SystemExit("entry line must be a single line")
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(text)
-    # Read back and verify: the grader reads these exact bytes.
-    with open(path, "rb") as f:
-        written = f.read().decode("utf-8")
-    if written != text:
-        raise SystemExit("entry.txt round-trip mismatch")
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", ".")
+OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
+
+
+def fail(message):
+    print(f"error: {message}", file=sys.stderr)
+    sys.exit(1)
+
+
+def main():
+    line = ENTRY
+
+    # Gate: the entry must be a single non-empty line of 1-200 characters.
+    if not line:
+        fail("entry is empty")
+    if "\n" in line or "\r" in line:
+        fail("entry must be a single line")
+    if not 1 <= len(line) <= 200:
+        fail(f"entry must be 1-200 characters, got {len(line)}")
+
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
+        f.write(line)
+
+    # Read back and verify: what is on disk must be exactly the line.
+    with open(OUTPUT_PATH, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    if written != line:
+        fail("read-back verification failed: entry.txt does not match the entry")
+
+    print(line)
+
 
 if __name__ == "__main__":
     main()
